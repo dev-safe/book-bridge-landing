@@ -61,7 +61,7 @@
 		<h2>4. Children and guardians</h2>
 		<p>We take extra care with users under 18:</p>
 		<ul>
-			<li>We collect only the data needed to run the marketplace safely.</li>
+			<li>We collect only the data needed to run the marketplace safely and to count how many people use it.</li>
 			<li>
 				For users aged 10 to 14, ID verification requires the child's school ID and the parent or
 				guardian's national ID card. Payments are made from the guardian's Mobile Money number.
