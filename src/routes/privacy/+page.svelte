@@ -1,5 +1,5 @@
 <script>
-	const LAST_UPDATED = '21 November 2026';
+	const LAST_UPDATED = '2 December 2026';
 	const CONTACT_EMAIL = 'contact@devsafe.cm';
 </script>
 
@@ -34,7 +34,7 @@
 		<h2>2. Data we collect</h2>
 		<ul>
 			<li><strong>Account data:</strong> full name, email address, profile photo and sign-in data from Google Sign-In.</li>
-			<li><strong>Profile data:</strong> city or locality, school, WhatsApp number and account tier.</li>
+			<li><strong>Profile data:</strong> city or locality, school (picked from our list or typed in), class, WhatsApp number and account tier. School and class are optional, and a parent may give their child's.</li>
 			<li><strong>Age data:</strong> date of birth or age declaration and, for users aged 10 to 14, a parent or guardian's phone number.</li>
 			<li><strong>ID verification data:</strong> photos of the ID document you submit, including a guardian's national ID card where required.</li>
 			<li><strong>Listings:</strong> book details, prices, meetup spots and photos you upload, plus an approximate location (rounded to about 1 km) taken from your device when you post a listing. Other users see this approximate location on the map, never your exact position.</li>
@@ -43,6 +43,7 @@
 			<li><strong>Transactions:</strong> purchase records, escrow status and the Mobile Money phone numbers used for payment.</li>
 			<li><strong>Reputation:</strong> ratings, reviews and a trust score based on completed transactions.</li>
 			<li><strong>Device data:</strong> a push notification token (Firebase Cloud Messaging) so we can notify you about messages, orders, your listings and book requests.</li>
+			<li><strong>Activity data:</strong> the days you use the app, worked out from your sign-in records. We use it only to count how many people use BookBridge each day, week and month. We don't record which screens you open or what you search for.</li>
 		</ul>
 
 		<h2>3. How we use your data</h2>
@@ -54,6 +55,7 @@
 			<li>To verify identities and keep the marketplace safe.</li>
 			<li>To send notifications about messages, orders and account activity.</li>
 			<li>To investigate disputes, fraud and abuse.</li>
+			<li>To count how many people use BookBridge, and which schools and classes they come from, so we know where to bring more books.</li>
 		</ul>
 
 		<h2>4. Children and guardians</h2>
@@ -102,14 +104,15 @@
 			<li>Chat messages are deleted automatically after 7 days.</li>
 			<li>ID photos are deleted as soon as the review is complete.</li>
 			<li>Book requests stay open for 60 days unless you renew them. Closed, found and expired requests stay in your request history until you delete your account.</li>
+			<li>The record of which days you used the app is deleted after 12 months. Daily totals, which contain no names, are kept.</li>
 			<li>Transaction records are kept as long as needed for disputes, accounting and legal obligations.</li>
 			<li>Other account data is kept while your account is active and deleted when you delete your account.</li>
 		</ul>
 		<p>
-			When you delete your account, your profile, ID data, photos, messages, book requests and
-			sign-in details are deleted. Records of purchases, payments, ratings and feedback are kept
-			without your name for accounting and dispute purposes. See
-			<a href="/delete-account">Delete your account</a> for the full list.
+			When you delete your account, your profile, ID data, photos, messages, book requests, the
+			record of which days you used the app and sign-in details are deleted. Records of purchases,
+			payments, ratings and feedback are kept without your name for accounting and dispute purposes.
+			See <a href="/delete-account">Delete your account</a> for the full list.
 		</p>
 
 		<h2>9. Security</h2>

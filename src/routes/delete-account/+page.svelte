@@ -1,5 +1,5 @@
 <script>
-	const LAST_UPDATED = '21 November 2026';
+	const LAST_UPDATED = '2 December 2026';
 	const CONTACT_EMAIL = 'contact@devsafe.cm';
 	const EMAIL_SUBJECT = 'Delete my BookBridge account';
 	const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(EMAIL_SUBJECT)}`;
@@ -83,11 +83,12 @@
 		<h2>What we delete</h2>
 		<ul>
 			<li>
-				Your profile: name, email, profile photo, WhatsApp number, school, city, date of birth or age
-				declaration, and a guardian's phone number.
+				Your profile: name, email, profile photo, WhatsApp number, school (or the school name you
+				typed), class, city, date of birth or age declaration, and a guardian's phone number.
 			</li>
 			<li>ID verification photos and details.</li>
 			<li>Your sign-in details, sessions on all devices and your push notification token.</li>
+			<li>The record of which days you used the app.</li>
 			<li>Book photos and descriptions. Listings that were never sold are deleted completely.</li>
 			<li>Chat messages you sent or received, favourites, wishlists, book requests and notifications.</li>
 			<li>The Mobile Money numbers linked to your payments.</li>
