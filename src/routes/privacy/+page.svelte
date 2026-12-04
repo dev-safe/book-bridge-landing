@@ -1,5 +1,5 @@
 <script>
-	const LAST_UPDATED = '2 December 2026';
+	const LAST_UPDATED = '4 December 2026';
 	const CONTACT_EMAIL = 'contact@devsafe.cm';
 </script>
 
