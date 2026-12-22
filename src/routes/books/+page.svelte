@@ -15,6 +15,8 @@
 				data.filters.classId ||
 				data.filters.subjectId ||
 				data.filters.schoolId ||
+				data.filters.freeOnly ||
+				data.filters.swapOnly ||
 				data.filters.sort !== 'newest'
 		)
 	);
@@ -30,6 +32,8 @@
 		if (data.filters.classId) params.set('class', data.filters.classId);
 		if (data.filters.subjectId) params.set('subject', data.filters.subjectId);
 		if (data.filters.schoolId) params.set('school', data.filters.schoolId);
+		if (data.filters.freeOnly) params.set('free', '1');
+		if (data.filters.swapOnly) params.set('swap', '1');
 		if (data.filters.sort && data.filters.sort !== 'newest') params.set('sort', data.filters.sort);
 		if (targetPage > 1) params.set('page', String(targetPage));
 		const qs = params.toString();
@@ -132,6 +136,17 @@
 					<option value="price_asc">Price: low to high</option>
 					<option value="price_desc">Price: high to low</option>
 				</select>
+			</label>
+		</div>
+
+		<div class="toggle-row">
+			<label class="toggle-pill">
+				<input type="checkbox" name="free" value="1" checked={data.filters.freeOnly} />
+				<span>Free / Donate only</span>
+			</label>
+			<label class="toggle-pill">
+				<input type="checkbox" name="swap" value="1" checked={data.filters.swapOnly} />
+				<span>Open to swap</span>
 			</label>
 		</div>
 
@@ -304,6 +319,31 @@
 		color: var(--text-primary);
 		font: inherit;
 		font-size: 0.9rem;
+	}
+
+	.toggle-row {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.65rem;
+		margin-top: 0.9rem;
+	}
+
+	.toggle-pill {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.45rem;
+		padding: 0.4rem 0.75rem;
+		border-radius: 999px;
+		border: 1px solid var(--border-color);
+		background: var(--bg-primary);
+		font-size: 0.85rem;
+		font-weight: 500;
+		color: var(--text-primary);
+		cursor: pointer;
+	}
+
+	.toggle-pill input {
+		accent-color: var(--scholar-blue);
 	}
 
 	.filter-footer {
