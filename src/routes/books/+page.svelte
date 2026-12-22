@@ -18,6 +18,7 @@
 				data.filters.category ||
 				data.filters.freeOnly ||
 				data.filters.swapOnly ||
+				data.filters.bundleOnly ||
 				data.filters.sort !== 'newest'
 		)
 	);
@@ -36,6 +37,7 @@
 		if (data.filters.category) params.set('category', data.filters.category);
 		if (data.filters.freeOnly) params.set('free', '1');
 		if (data.filters.swapOnly) params.set('swap', '1');
+		if (data.filters.bundleOnly) params.set('bundle', '1');
 		if (data.filters.sort && data.filters.sort !== 'newest') params.set('sort', data.filters.sort);
 		if (targetPage > 1) params.set('page', String(targetPage));
 		const qs = params.toString();
@@ -159,6 +161,10 @@
 			<label class="toggle-pill">
 				<input type="checkbox" name="swap" value="1" checked={data.filters.swapOnly} />
 				<span>Open to swap</span>
+			</label>
+			<label class="toggle-pill">
+				<input type="checkbox" name="bundle" value="1" checked={data.filters.bundleOnly} />
+				<span>Class Packs only</span>
 			</label>
 		</div>
 

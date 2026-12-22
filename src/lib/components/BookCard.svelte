@@ -37,8 +37,15 @@
 		{/if}
 		<p class="price" class:free={isFree}>{priceLabel}</p>
 
-		{#if listing.classLevelLabel || listing.schoolName || listing.openToSwap || isSpecialCategory}
+		{#if listing.classLevelLabel || listing.schoolName || listing.openToSwap || listing.isBundle || isSpecialCategory}
 			<div class="tags">
+				{#if listing.isBundle}
+					<span class="tag bundle-tag">
+						{listing.bundleItems.length > 0
+							? `Pack · ${listing.bundleItems.length} books`
+							: 'Class Pack'}
+					</span>
+				{/if}
 				{#if isSpecialCategory}
 					<span class="tag category-tag">{listing.category}</span>
 				{/if}
@@ -198,5 +205,15 @@
 	:global([data-theme='dark']) .category-tag {
 		background: rgba(251, 146, 60, 0.18);
 		color: #fdba74;
+	}
+
+	.bundle-tag {
+		background: rgba(67, 56, 202, 0.14);
+		color: #3730a3;
+	}
+
+	:global([data-theme='dark']) .bundle-tag {
+		background: rgba(129, 140, 248, 0.2);
+		color: #c7d2fe;
 	}
 </style>
