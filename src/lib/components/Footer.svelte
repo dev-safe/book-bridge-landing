@@ -91,14 +91,16 @@
     <div class="footer-links-group">
       <div class="link-column">
         <h3>Platform</h3>
-        <a href="#how-it-works">How it Works</a>
-        <a href="#features">Features</a>
-        <a href="#app">Download</a>
+        <a href="/books">Browse Books</a>
+        <a href="/wanted">Wanted Books</a>
+        <a href="/#how-it-works">How it Works</a>
+        <a href="/#features">Features</a>
+        <a href="/#app">Download</a>
       </div>
       <div class="link-column">
         <h3>Support</h3>
-        <a href="#how-it-works">Help Center</a>
-        <a href="#founder">About Founder</a>
+        <a href="/#how-it-works">Help Center</a>
+        <a href="/#founder">About Founder</a>
         <a href={WHATSAPP_COMMUNITY_LINK} target="_blank" rel="noopener noreferrer">Community</a>
       </div>
       <div class="link-column">
