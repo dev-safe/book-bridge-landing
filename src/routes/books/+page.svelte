@@ -1,7 +1,7 @@
 <script>
 	import { Search, SlidersHorizontal, ArrowLeft, ArrowRight } from 'lucide-svelte';
 	import BookCard from '$lib/components/BookCard.svelte';
-	import { groupClassLevels, SITE_URL } from '$lib/catalog.js';
+	import { CATEGORIES, groupClassLevels, SITE_URL } from '$lib/catalog.js';
 	import { PLAY_STORE_LINK } from '$lib/links.js';
 
 	let { data } = $props();
@@ -15,6 +15,7 @@
 				data.filters.classId ||
 				data.filters.subjectId ||
 				data.filters.schoolId ||
+				data.filters.category ||
 				data.filters.freeOnly ||
 				data.filters.swapOnly ||
 				data.filters.sort !== 'newest'
@@ -32,6 +33,7 @@
 		if (data.filters.classId) params.set('class', data.filters.classId);
 		if (data.filters.subjectId) params.set('subject', data.filters.subjectId);
 		if (data.filters.schoolId) params.set('school', data.filters.schoolId);
+		if (data.filters.category) params.set('category', data.filters.category);
 		if (data.filters.freeOnly) params.set('free', '1');
 		if (data.filters.swapOnly) params.set('swap', '1');
 		if (data.filters.sort && data.filters.sort !== 'newest') params.set('sort', data.filters.sort);
@@ -45,7 +47,7 @@
 	<title>Browse Used Textbooks in Cameroon | BookBridge</title>
 	<meta
 		name="description"
-		content="Search used GCE, Francophone (6e–Terminale), and university textbooks across Cameroon. Filter by class, subject, and school on BookBridge."
+		content="Search used GCE, Francophone (6e–Terminale), and university textbooks, past questions, and study gear across Cameroon on BookBridge."
 	/>
 	<link rel="canonical" href={`${SITE_URL}/books`} />
 	<meta property="og:title" content="Browse Used Textbooks in Cameroon | BookBridge" />
@@ -125,6 +127,16 @@
 						<option value={school.id}>
 							{school.town ? `${school.name} (${school.town})` : school.name}
 						</option>
+					{/each}
+				</select>
+			</label>
+
+			<label>
+				<span>Category</span>
+				<select name="category" value={data.filters.category}>
+					<option value="">All categories</option>
+					{#each CATEGORIES as cat (cat)}
+						<option value={cat}>{cat}</option>
 					{/each}
 				</select>
 			</label>

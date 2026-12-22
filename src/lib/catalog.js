@@ -20,6 +20,24 @@ export const SYSTEM_LABELS = {
 };
 
 /** @type {string[]} */
+export const CATEGORIES = [
+	'Textbooks',
+	'Past Questions',
+	'Study Gear',
+	'GCE',
+	'Science',
+	'Mathematics',
+	'Engineering',
+	'Medicine',
+	'Technology',
+	'Business',
+	'Language',
+	'History',
+	'Arts',
+	'Fiction'
+];
+
+/** @type {string[]} */
 const SYSTEM_ORDER = ['gce', 'francophone', 'university'];
 
 /**
@@ -57,6 +75,7 @@ const SYSTEM_ORDER = ['gce', 'francophone', 'university'];
  * @property {string[]} imageUrls
  * @property {string} status
  * @property {boolean} openToSwap
+ * @property {string} category
  * @property {string} description
  * @property {string} createdAt
  * @property {string | null} schoolId

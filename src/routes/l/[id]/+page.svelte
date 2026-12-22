@@ -140,6 +140,9 @@
 
 				<ul class="meta">
 					<li>Condition: <strong>{conditionLabel}</strong></li>
+					{#if listing.category && listing.category !== 'general' && listing.category !== 'Uncategorized'}
+						<li>Category: <strong>{listing.category}</strong></li>
+					{/if}
 					{#if listing.classLevelLabel}
 						<li>Class: <strong>{listing.classLevelLabel}</strong></li>
 					{/if}
