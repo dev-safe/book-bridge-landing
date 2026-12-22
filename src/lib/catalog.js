@@ -75,6 +75,8 @@ const SYSTEM_ORDER = ['gce', 'francophone', 'university'];
  * @property {string[]} imageUrls
  * @property {string} status
  * @property {boolean} openToSwap
+ * @property {boolean} isBundle
+ * @property {string[]} bundleItems
  * @property {string} category
  * @property {string} description
  * @property {string} createdAt

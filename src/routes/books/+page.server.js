@@ -31,6 +31,7 @@ export async function load({ url, setHeaders }) {
 	const sort = ALLOWED_SORTS.has(rawSort) ? rawSort : 'newest';
 	const freeOnly = url.searchParams.get('free') === '1';
 	const swapOnly = url.searchParams.get('swap') === '1';
+	const bundleOnly = url.searchParams.get('bundle') === '1';
 	const rawPage = Number.parseInt(url.searchParams.get('page') ?? '1', 10);
 	const page = Number.isFinite(rawPage) && rawPage > 0 ? Math.min(rawPage, 100) : 1;
 
@@ -56,7 +57,8 @@ export async function load({ url, setHeaders }) {
 				category,
 				sort,
 				freeOnly,
-				swapOnly
+				swapOnly,
+				bundleOnly
 			},
 			unavailable: true
 		};
@@ -105,6 +107,10 @@ export async function load({ url, setHeaders }) {
 		query = query.eq('open_to_swap', true);
 	}
 
+	if (bundleOnly) {
+		query = query.eq('is_bundle', true);
+	}
+
 	if (sort === 'price_asc') {
 		query = query.order('price_fcfa', { ascending: true }).order('created_at', { ascending: false });
 	} else if (sort === 'price_desc') {
@@ -136,7 +142,8 @@ export async function load({ url, setHeaders }) {
 				category,
 				sort,
 				freeOnly,
-				swapOnly
+				swapOnly,
+				bundleOnly
 			},
 			unavailable: true
 		};
@@ -159,7 +166,8 @@ export async function load({ url, setHeaders }) {
 			category,
 			sort,
 			freeOnly,
-			swapOnly
+			swapOnly,
+			bundleOnly
 		},
 		unavailable: false
 	};

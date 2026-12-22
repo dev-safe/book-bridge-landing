@@ -134,8 +134,19 @@
 					<p class="author">by {listing.author}</p>
 				{/if}
 				<p class="price" class:free={listing.priceFcfa === 0}>{priceLabel}</p>
-				{#if listing.openToSwap}
-					<p class="swap-badge">Open to swap / exchange</p>
+				{#if listing.isBundle || listing.openToSwap}
+					<div class="badge-row">
+						{#if listing.isBundle}
+							<p class="bundle-badge">
+								{listing.bundleItems.length > 0
+									? `Class Pack · ${listing.bundleItems.length} books`
+									: 'Class Pack'}
+							</p>
+						{/if}
+						{#if listing.openToSwap}
+							<p class="swap-badge">Open to swap / exchange</p>
+						{/if}
+					</div>
 				{/if}
 
 				<ul class="meta">
@@ -157,6 +168,17 @@
 						</li>
 					{/if}
 				</ul>
+
+				{#if listing.isBundle && listing.bundleItems.length > 0}
+					<div class="bundle-box">
+						<h2>Books included in this pack ({listing.bundleItems.length})</h2>
+						<ul>
+							{#each listing.bundleItems as item, idx (`${idx}-${item}`)}
+								<li>{item}</li>
+							{/each}
+						</ul>
+					</div>
+				{/if}
 
 				{#if listing.description}
 					<p class="description">{listing.description}</p>
@@ -293,13 +315,34 @@
 		color: var(--emerald-green);
 	}
 
+	.badge-row {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.45rem;
+		margin: 0 0 0.9rem;
+	}
+
+	.bundle-badge,
 	.swap-badge {
 		display: inline-block;
-		margin: 0 0 0.9rem;
+		margin: 0;
 		padding: 0.25rem 0.7rem;
 		border-radius: 999px;
 		font-size: 0.82rem;
 		font-weight: 600;
+	}
+
+	.bundle-badge {
+		background: rgba(67, 56, 202, 0.14);
+		color: #3730a3;
+	}
+
+	:global([data-theme='dark']) .bundle-badge {
+		background: rgba(129, 140, 248, 0.2);
+		color: #c7d2fe;
+	}
+
+	.swap-badge {
 		background: rgba(13, 148, 136, 0.14);
 		color: #0f766e;
 	}
@@ -307,6 +350,39 @@
 	:global([data-theme='dark']) .swap-badge {
 		background: rgba(45, 212, 191, 0.16);
 		color: #5eead4;
+	}
+
+	.bundle-box {
+		margin-top: 1rem;
+		padding: 1rem;
+		border-radius: 0.75rem;
+		background: rgba(67, 56, 202, 0.06);
+		border: 1px solid rgba(67, 56, 202, 0.2);
+	}
+
+	:global([data-theme='dark']) .bundle-box {
+		background: rgba(129, 140, 248, 0.1);
+		border-color: rgba(129, 140, 248, 0.3);
+	}
+
+	.bundle-box h2 {
+		margin: 0 0 0.55rem;
+		font-size: 0.88rem;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		color: #3730a3;
+	}
+
+	:global([data-theme='dark']) .bundle-box h2 {
+		color: #c7d2fe;
+	}
+
+	.bundle-box ul {
+		margin: 0;
+		padding-left: 1.2rem;
+		display: grid;
+		gap: 0.3rem;
+		color: var(--text-primary);
 	}
 
 	.meta {
