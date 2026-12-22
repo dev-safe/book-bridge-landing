@@ -56,6 +56,7 @@ const SYSTEM_ORDER = ['gce', 'francophone', 'university'];
  * @property {string} imageUrl
  * @property {string[]} imageUrls
  * @property {string} status
+ * @property {boolean} openToSwap
  * @property {string} description
  * @property {string} createdAt
  * @property {string | null} schoolId

@@ -34,8 +34,11 @@
 		{/if}
 		<p class="price" class:free={isFree}>{priceLabel}</p>
 
-		{#if listing.classLevelLabel || listing.schoolName}
+		{#if listing.classLevelLabel || listing.schoolName || listing.openToSwap}
 			<div class="tags">
+				{#if listing.openToSwap}
+					<span class="tag swap-tag">Open to swap</span>
+				{/if}
 				{#if listing.classLevelLabel}
 					<span class="tag class-tag">{listing.classLevelLabel}</span>
 				{/if}
@@ -169,5 +172,15 @@
 	.school-tag {
 		background: var(--bg-tertiary);
 		color: var(--text-secondary);
+	}
+
+	.swap-tag {
+		background: rgba(13, 148, 136, 0.14);
+		color: #0f766e;
+	}
+
+	:global([data-theme='dark']) .swap-tag {
+		background: rgba(45, 212, 191, 0.16);
+		color: #5eead4;
 	}
 </style>

@@ -25,6 +25,8 @@ export async function load({ url, setHeaders }) {
 	const schoolId = isUuid(rawSchool) ? rawSchool : '';
 	const rawSort = url.searchParams.get('sort') ?? 'newest';
 	const sort = ALLOWED_SORTS.has(rawSort) ? rawSort : 'newest';
+	const freeOnly = url.searchParams.get('free') === '1';
+	const swapOnly = url.searchParams.get('swap') === '1';
 	const rawPage = Number.parseInt(url.searchParams.get('page') ?? '1', 10);
 	const page = Number.isFinite(rawPage) && rawPage > 0 ? Math.min(rawPage, 100) : 1;
 
@@ -41,7 +43,7 @@ export async function load({ url, setHeaders }) {
 				subjects: /** @type {import('$lib/catalog.js').Subject[]} */ ([]),
 				schools: /** @type {import('$lib/catalog.js').School[]} */ ([])
 			},
-			filters: { q: rawQ.trim(), system, classId, subjectId, schoolId, sort },
+			filters: { q: rawQ.trim(), system, classId, subjectId, schoolId, sort, freeOnly, swapOnly },
 			unavailable: true
 		};
 	}
@@ -77,6 +79,14 @@ export async function load({ url, setHeaders }) {
 		query = query.eq('school_id', schoolId);
 	}
 
+	if (freeOnly) {
+		query = query.eq('price_fcfa', 0);
+	}
+
+	if (swapOnly) {
+		query = query.eq('open_to_swap', true);
+	}
+
 	if (sort === 'price_asc') {
 		query = query.order('price_fcfa', { ascending: true }).order('created_at', { ascending: false });
 	} else if (sort === 'price_desc') {
@@ -99,7 +109,7 @@ export async function load({ url, setHeaders }) {
 			page,
 			pageSize: PAGE_SIZE,
 			lookups,
-			filters: { q: rawQ.trim(), system, classId, subjectId, schoolId, sort },
+			filters: { q: rawQ.trim(), system, classId, subjectId, schoolId, sort, freeOnly, swapOnly },
 			unavailable: true
 		};
 	}
@@ -112,7 +122,7 @@ export async function load({ url, setHeaders }) {
 		page,
 		pageSize: PAGE_SIZE,
 		lookups,
-		filters: { q: rawQ.trim(), system, classId, subjectId, schoolId, sort },
+		filters: { q: rawQ.trim(), system, classId, subjectId, schoolId, sort, freeOnly, swapOnly },
 		unavailable: false
 	};
 }

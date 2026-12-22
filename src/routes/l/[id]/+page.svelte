@@ -134,6 +134,9 @@
 					<p class="author">by {listing.author}</p>
 				{/if}
 				<p class="price" class:free={listing.priceFcfa === 0}>{priceLabel}</p>
+				{#if listing.openToSwap}
+					<p class="swap-badge">Open to swap / exchange</p>
+				{/if}
 
 				<ul class="meta">
 					<li>Condition: <strong>{conditionLabel}</strong></li>
@@ -177,7 +180,13 @@
 	{/if}
 
 	<WebInterestCta event="contact_seller" {intentUrl} platform={data.platform} />
-	<p class="hint">Contact the seller and arrange a safe campus meetup inside the app.</p>
+	<p class="hint">
+		{#if listing?.priceFcfa === 0}
+			Message the student inside the app to arrange picking up this free book.
+		{:else}
+			Contact the seller and arrange a safe campus meetup inside the app.
+		{/if}
+	</p>
 </section>
 
 <style>
@@ -279,6 +288,22 @@
 
 	.price.free {
 		color: var(--emerald-green);
+	}
+
+	.swap-badge {
+		display: inline-block;
+		margin: 0 0 0.9rem;
+		padding: 0.25rem 0.7rem;
+		border-radius: 999px;
+		font-size: 0.82rem;
+		font-weight: 600;
+		background: rgba(13, 148, 136, 0.14);
+		color: #0f766e;
+	}
+
+	:global([data-theme='dark']) .swap-badge {
+		background: rgba(45, 212, 191, 0.16);
+		color: #5eead4;
 	}
 
 	.meta {
