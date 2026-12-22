@@ -22,6 +22,7 @@ export async function GET() {
 		{ loc: `${SITE_URL}/books`, changefreq: 'hourly', priority: '0.9' },
 		{ loc: `${SITE_URL}/wanted`, changefreq: 'hourly', priority: '0.8' },
 		{ loc: `${SITE_URL}/privacy`, changefreq: 'monthly', priority: '0.3' },
+		{ loc: `${SITE_URL}/terms`, changefreq: 'monthly', priority: '0.3' },
 		{ loc: `${SITE_URL}/delete-account`, changefreq: 'monthly', priority: '0.2' }
 	];
 
