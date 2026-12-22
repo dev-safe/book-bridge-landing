@@ -6,7 +6,7 @@ export const UUID_RE =
 
 // Public catalog columns only: never select profiles, public_profiles, or seller contact fields.
 export const PUBLIC_LISTING_SELECT =
-	'id,title,author,price_fcfa,condition,image_url,image_urls,status,open_to_swap,description,created_at,class_level_id,subject_id,school_id,school:schools!school_id(id,name,town),class_level:class_levels!class_level_id(id,system,code,label),subject:subjects!subject_id(id,code,name)';
+	'id,title,author,price_fcfa,condition,image_url,image_urls,status,open_to_swap,category,description,created_at,class_level_id,subject_id,school_id,school:schools!school_id(id,name,town),class_level:class_levels!class_level_id(id,system,code,label),subject:subjects!subject_id(id,code,name)';
 
 /** @type {import('@supabase/supabase-js').SupabaseClient | undefined} */
 let supabase;
@@ -70,6 +70,7 @@ export function normalizeListing(row) {
 		imageUrls,
 		status: String(row?.status ?? 'available'),
 		openToSwap: Boolean(row?.open_to_swap),
+		category: typeof row?.category === 'string' ? row.category : '',
 		description: typeof row?.description === 'string' ? row.description : '',
 		createdAt: typeof row?.created_at === 'string' ? row.created_at : '',
 		schoolId: school?.id ?? row?.school_id ?? null,

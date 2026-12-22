@@ -8,6 +8,9 @@
 	const priceLabel = $derived(formatPriceFcfa(listing.priceFcfa));
 	const conditionLabel = $derived(formatCondition(listing.condition));
 	const isFree = $derived(listing.priceFcfa === 0);
+	const isSpecialCategory = $derived(
+		listing.category === 'Past Questions' || listing.category === 'Study Gear'
+	);
 </script>
 
 <a class="book-card" href={`/l/${listing.id}`}>
@@ -34,8 +37,11 @@
 		{/if}
 		<p class="price" class:free={isFree}>{priceLabel}</p>
 
-		{#if listing.classLevelLabel || listing.schoolName || listing.openToSwap}
+		{#if listing.classLevelLabel || listing.schoolName || listing.openToSwap || isSpecialCategory}
 			<div class="tags">
+				{#if isSpecialCategory}
+					<span class="tag category-tag">{listing.category}</span>
+				{/if}
 				{#if listing.openToSwap}
 					<span class="tag swap-tag">Open to swap</span>
 				{/if}
@@ -182,5 +188,15 @@
 	:global([data-theme='dark']) .swap-tag {
 		background: rgba(45, 212, 191, 0.16);
 		color: #5eead4;
+	}
+
+	.category-tag {
+		background: rgba(234, 88, 12, 0.14);
+		color: #c2410c;
+	}
+
+	:global([data-theme='dark']) .category-tag {
+		background: rgba(251, 146, 60, 0.18);
+		color: #fdba74;
 	}
 </style>

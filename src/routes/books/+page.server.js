@@ -1,3 +1,4 @@
+import { CATEGORIES } from '$lib/catalog.js';
 import {
 	fetchCatalogLookups,
 	getSupabase,
@@ -10,6 +11,7 @@ import {
 const PAGE_SIZE = 24;
 const ALLOWED_SYSTEMS = new Set(['gce', 'francophone', 'university']);
 const ALLOWED_SORTS = new Set(['newest', 'price_asc', 'price_desc']);
+const ALLOWED_CATEGORIES = new Set(CATEGORIES);
 
 /** @type {import('./$types').PageServerLoad} */
 export async function load({ url, setHeaders }) {
@@ -23,6 +25,8 @@ export async function load({ url, setHeaders }) {
 	const subjectId = isUuid(rawSubject) ? rawSubject : '';
 	const rawSchool = url.searchParams.get('school') ?? '';
 	const schoolId = isUuid(rawSchool) ? rawSchool : '';
+	const rawCategory = url.searchParams.get('category') ?? '';
+	const category = ALLOWED_CATEGORIES.has(rawCategory) ? rawCategory : '';
 	const rawSort = url.searchParams.get('sort') ?? 'newest';
 	const sort = ALLOWED_SORTS.has(rawSort) ? rawSort : 'newest';
 	const freeOnly = url.searchParams.get('free') === '1';
@@ -43,7 +47,17 @@ export async function load({ url, setHeaders }) {
 				subjects: /** @type {import('$lib/catalog.js').Subject[]} */ ([]),
 				schools: /** @type {import('$lib/catalog.js').School[]} */ ([])
 			},
-			filters: { q: rawQ.trim(), system, classId, subjectId, schoolId, sort, freeOnly, swapOnly },
+			filters: {
+				q: rawQ.trim(),
+				system,
+				classId,
+				subjectId,
+				schoolId,
+				category,
+				sort,
+				freeOnly,
+				swapOnly
+			},
 			unavailable: true
 		};
 	}
@@ -79,6 +93,10 @@ export async function load({ url, setHeaders }) {
 		query = query.eq('school_id', schoolId);
 	}
 
+	if (category) {
+		query = query.eq('category', category);
+	}
+
 	if (freeOnly) {
 		query = query.eq('price_fcfa', 0);
 	}
@@ -109,7 +127,17 @@ export async function load({ url, setHeaders }) {
 			page,
 			pageSize: PAGE_SIZE,
 			lookups,
-			filters: { q: rawQ.trim(), system, classId, subjectId, schoolId, sort, freeOnly, swapOnly },
+			filters: {
+				q: rawQ.trim(),
+				system,
+				classId,
+				subjectId,
+				schoolId,
+				category,
+				sort,
+				freeOnly,
+				swapOnly
+			},
 			unavailable: true
 		};
 	}
@@ -122,7 +150,17 @@ export async function load({ url, setHeaders }) {
 		page,
 		pageSize: PAGE_SIZE,
 		lookups,
-		filters: { q: rawQ.trim(), system, classId, subjectId, schoolId, sort, freeOnly, swapOnly },
+		filters: {
+			q: rawQ.trim(),
+			system,
+			classId,
+			subjectId,
+			schoolId,
+			category,
+			sort,
+			freeOnly,
+			swapOnly
+		},
 		unavailable: false
 	};
 }
