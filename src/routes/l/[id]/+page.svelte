@@ -1,43 +1,84 @@
 <script>
-	import { PLAY_STORE_LINK } from '$lib/links.js';
+	import { ChevronRight, Layers } from 'lucide-svelte';
+	import WebInterestCta from '$lib/components/WebInterestCta.svelte';
+	import {
+		buildListingIntentUrl,
+		escapeJsonLd,
+		formatCondition,
+		formatPriceFcfa,
+		SITE_URL
+	} from '$lib/catalog.js';
 
 	let { data } = $props();
 
-	const SITE_URL = 'https://bookbridge.devsafe.cm';
-	const CONDITION_LABELS = {
-		new: 'New',
-		like_new: 'Like new',
-		good: 'Good',
-		excellent: 'Good',
-		fair: 'Fair',
-		poor: 'Poor'
-	};
-
 	const listing = $derived(data.listing);
+	let activeImageIndex = $state(0);
+
+	$effect(() => {
+		// Reset selected image when navigating between listings.
+		data.id;
+		activeImageIndex = 0;
+	});
+
 	const shareUrl = $derived(`${SITE_URL}/l/${data.id}`);
-	const intentUrl = $derived(
-		`intent://bookbridge.devsafe.cm/l/${data.id}#Intent;scheme=https;package=cm.devsafe.bookbridge;S.browser_fallback_url=${encodeURIComponent(PLAY_STORE_LINK)};end`
+	const intentUrl = $derived(buildListingIntentUrl(data.id));
+	const priceLabel = $derived(listing ? formatPriceFcfa(listing.priceFcfa) : '');
+	const conditionLabel = $derived(listing ? formatCondition(listing.condition) : '');
+	const isAvailable = $derived(listing?.status === 'available');
+	const activeImage = $derived(
+		listing && listing.imageUrls.length > 0
+			? (listing.imageUrls[activeImageIndex] ?? listing.imageUrl)
+			: ''
 	);
-	const priceLabel = $derived(
-		listing ? `${new Intl.NumberFormat('fr-FR').format(listing.priceFcfa)} FCFA` : ''
+
+	const pageTitle = $derived(
+		listing ? `${listing.title} — ${priceLabel} | BookBridge` : 'BookBridge'
 	);
-	const conditionLabel = $derived(
-		listing ? (CONDITION_LABELS[listing.condition] ?? listing.condition) : ''
-	);
-	const pageTitle = $derived(listing ? `${listing.title} — ${priceLabel} | BookBridge` : 'BookBridge');
 	const description = $derived(
 		listing
-			? [listing.author && `by ${listing.author}`, conditionLabel, listing.schoolName]
+			? [
+					listing.author && `by ${listing.author}`,
+					listing.classLevelLabel,
+					conditionLabel,
+					listing.schoolName
+				]
 					.filter(Boolean)
 					.join(' · ') + ' — buy safely on BookBridge.'
 			: 'Buy and sell used textbooks safely with students across Cameroon.'
 	);
-	const isAvailable = $derived(listing?.status === 'available');
+
+	const jsonLd = $derived(
+		listing
+			? escapeJsonLd({
+					'@context': 'https://schema.org',
+					'@type': ['Book', 'Product'],
+					name: listing.title,
+					...(listing.author ? { author: { '@type': 'Person', name: listing.author } } : {}),
+					...(listing.imageUrls.length > 0 ? { image: listing.imageUrls } : {}),
+					...(listing.description ? { description: listing.description } : {}),
+					url: shareUrl,
+					offers: {
+						'@type': 'Offer',
+						price: listing.priceFcfa,
+						priceCurrency: 'XAF',
+						availability: isAvailable
+							? 'https://schema.org/InStock'
+							: 'https://schema.org/OutOfStock',
+						itemCondition:
+							listing.condition === 'new'
+								? 'https://schema.org/NewCondition'
+								: 'https://schema.org/UsedCondition',
+						url: shareUrl
+					}
+				})
+			: ''
+	);
 </script>
 
 <svelte:head>
 	<title>{pageTitle}</title>
 	<meta name="description" content={description} />
+	<link rel="canonical" href={shareUrl} />
 	<meta property="og:type" content="product" />
 	<meta property="og:site_name" content="BookBridge" />
 	<meta property="og:title" content={pageTitle} />
@@ -52,50 +93,116 @@
 	{#if listing?.imageUrl}
 		<meta name="twitter:image" content={listing.imageUrl} />
 	{/if}
+	{#if jsonLd}
+		{@html `<script type="application/ld+json">${jsonLd}<\/script>`}
+	{/if}
 </svelte:head>
 
 <section class="listing-preview">
+	<nav class="breadcrumb" aria-label="Breadcrumb">
+		<a href="/books">Browse Books</a>
+		{#if listing?.classLevelId && listing?.classLevelLabel}
+			<ChevronRight size={14} />
+			<a href={`/books?class=${listing.classLevelId}`}>{listing.classLevelLabel}</a>
+		{/if}
+	</nav>
+
 	{#if listing}
 		<article class="card">
-			{#if listing.imageUrl}
-				<img class="cover" src={listing.imageUrl} alt={`Cover of ${listing.title}`} />
+			{#if activeImage}
+				<img class="cover" src={activeImage} alt={`Cover of ${listing.title}`} />
+				{#if listing.imageUrls.length > 1}
+					<div class="thumbs">
+						{#each listing.imageUrls as url, i (url)}
+							<button
+								type="button"
+								class="thumb-btn"
+								class:active={i === activeImageIndex}
+								onclick={() => (activeImageIndex = i)}
+								aria-label={`View photo ${i + 1}`}
+							>
+								<img src={url} alt="" loading="lazy" />
+							</button>
+						{/each}
+					</div>
+				{/if}
 			{/if}
+
 			<div class="details">
 				<h1>{listing.title}</h1>
 				{#if listing.author}
 					<p class="author">by {listing.author}</p>
 				{/if}
-				<p class="price">{priceLabel}</p>
+				<p class="price" class:free={listing.priceFcfa === 0}>{priceLabel}</p>
+
 				<ul class="meta">
-					<li>Condition: {conditionLabel}</li>
+					<li>Condition: <strong>{conditionLabel}</strong></li>
+					{#if listing.classLevelLabel}
+						<li>Class: <strong>{listing.classLevelLabel}</strong></li>
+					{/if}
+					{#if listing.subjectName}
+						<li>Subject: <strong>{listing.subjectName}</strong></li>
+					{/if}
 					{#if listing.schoolName}
-						<li>School: {listing.schoolName}</li>
+						<li>
+							School: <strong>{listing.schoolName}</strong>{listing.schoolTown
+								? ` (${listing.schoolTown})`
+								: ''}
+						</li>
 					{/if}
 				</ul>
+
+				{#if listing.description}
+					<p class="description">{listing.description}</p>
+				{/if}
+
 				{#if !isAvailable}
 					<p class="status">This book is no longer available.</p>
 				{/if}
 			</div>
 		</article>
+
+		{#if data.sellerShelfId && data.moreFromSellerCount > 0}
+			<a class="seller-shelf-link" href={`/s/${data.sellerShelfId}`}>
+				<Layers size={16} />
+				View {data.moreFromSellerCount} more {data.moreFromSellerCount === 1 ? 'book' : 'books'} from this seller →
+			</a>
+		{/if}
 	{:else}
 		<div class="card empty">
 			<h1>Listing not found</h1>
-			<p>This book may have been sold or removed. Browse more books in the BookBridge app.</p>
+			<p>This book may have been sold or removed. Browse more books on BookBridge.</p>
+			<a class="browse-btn" href="/books">Browse available books</a>
 		</div>
 	{/if}
 
-	<div class="actions">
-		<a class="btn primary" href={intentUrl}>Open in BookBridge</a>
-		<a class="btn secondary" href={PLAY_STORE_LINK}>Get it on Google Play</a>
-	</div>
-	<p class="hint">Contact the seller and pay securely inside the app.</p>
+	<WebInterestCta event="contact_seller" {intentUrl} platform={data.platform} />
+	<p class="hint">Contact the seller and arrange a safe campus meetup inside the app.</p>
 </section>
 
 <style>
 	.listing-preview {
-		max-width: 640px;
+		max-width: 680px;
 		margin: 0 auto;
-		padding: 7rem 1.25rem 3rem;
+		padding: 6.5rem 1.25rem 3.5rem;
+	}
+
+	.breadcrumb {
+		display: flex;
+		align-items: center;
+		gap: 0.35rem;
+		font-size: 0.88rem;
+		color: var(--text-muted);
+		margin-bottom: 1rem;
+	}
+
+	.breadcrumb a {
+		color: var(--scholar-blue);
+		font-weight: 500;
+	}
+
+	.breadcrumb a:hover {
+		text-decoration: underline;
 	}
 
 	.card {
@@ -114,15 +221,47 @@
 		background: var(--bg-tertiary);
 	}
 
+	.thumbs {
+		display: flex;
+		gap: 0.5rem;
+		padding: 0.65rem 1rem;
+		background: var(--bg-secondary);
+		border-bottom: 1px solid var(--border-subtle);
+		overflow-x: auto;
+	}
+
+	.thumb-btn {
+		width: 56px;
+		height: 56px;
+		padding: 0;
+		border-radius: 0.45rem;
+		overflow: hidden;
+		border: 2px solid transparent;
+		flex-shrink: 0;
+		background: var(--bg-tertiary);
+	}
+
+	.thumb-btn.active {
+		border-color: var(--scholar-blue);
+	}
+
+	.thumb-btn img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		display: block;
+	}
+
 	.details,
 	.empty {
 		padding: 1.5rem;
 	}
 
 	h1 {
-		margin: 0 0 0.5rem;
-		font-size: 1.5rem;
+		margin: 0 0 0.35rem;
+		font-size: 1.55rem;
 		color: var(--text-primary);
+		line-height: 1.25;
 	}
 
 	.author,
@@ -132,10 +271,14 @@
 	}
 
 	.price {
-		font-size: 1.25rem;
+		font-size: 1.35rem;
 		font-weight: 700;
 		color: var(--scholar-blue);
 		margin: 0.75rem 0;
+	}
+
+	.price.free {
+		color: var(--emerald-green);
 	}
 
 	.meta {
@@ -143,7 +286,22 @@
 		padding: 0;
 		margin: 0;
 		display: grid;
-		gap: 0.25rem;
+		gap: 0.3rem;
+		font-size: 0.95rem;
+	}
+
+	.meta strong {
+		color: var(--text-primary);
+		font-weight: 600;
+	}
+
+	.description {
+		margin-top: 1rem;
+		padding-top: 1rem;
+		border-top: 1px solid var(--border-subtle);
+		color: var(--text-primary);
+		white-space: pre-line;
+		line-height: 1.55;
 	}
 
 	.status {
@@ -152,34 +310,31 @@
 		font-weight: 600;
 	}
 
-	.actions {
+	.seller-shelf-link {
 		display: flex;
-		flex-wrap: wrap;
-		gap: 0.75rem;
-		margin-top: 1.5rem;
-	}
-
-	.btn {
-		flex: 1 1 200px;
-		text-align: center;
-		padding: 0.85rem 1.25rem;
+		align-items: center;
+		justify-content: center;
+		gap: 0.5rem;
+		margin-top: 1rem;
+		padding: 0.75rem 1rem;
 		border-radius: 0.75rem;
-		font-weight: 600;
-		text-decoration: none;
-	}
-
-	.btn.primary {
-		background: var(--scholar-blue);
-		color: #fff;
-	}
-
-	.btn.primary:hover {
-		background: var(--scholar-blue-hover);
-	}
-
-	.btn.secondary {
-		border: 1px solid var(--scholar-blue);
+		border: 1px solid var(--border-color);
+		background: var(--bg-card);
 		color: var(--scholar-blue);
+		font-weight: 600;
+		font-size: 0.92rem;
+	}
+
+	.seller-shelf-link:hover {
+		border-color: var(--scholar-blue);
+		background: var(--scholar-blue-light);
+	}
+
+	.browse-btn {
+		display: inline-block;
+		margin-top: 1rem;
+		color: var(--scholar-blue);
+		font-weight: 600;
 	}
 
 	.hint {

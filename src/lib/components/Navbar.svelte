@@ -23,9 +23,11 @@
 
     <!-- Desktop Nav -->
     <div class="desktop-links">
-      <a href="#how-it-works">How it Works</a>
-      <a href="#features">Features</a>
-      <a href="#app">App</a>
+      <a href="/books">Browse Books</a>
+      <a href="/wanted">Wanted</a>
+      <a href="/#how-it-works">How it Works</a>
+      <a href="/#features">Features</a>
+      <a href="/#app">App</a>
 
       <!-- Theme Switcher Button -->
       <button 
@@ -88,9 +90,11 @@
   <!-- Mobile Menu -->
   {#if isMenuOpen}
     <div class="mobile-menu">
-      <a href="#how-it-works" onclick={toggleMenu}>How it Works</a>
-      <a href="#features" onclick={toggleMenu}>Features</a>
-      <a href="#app" onclick={toggleMenu}>Mobile App</a>
+      <a href="/books" onclick={toggleMenu}>Browse Books</a>
+      <a href="/wanted" onclick={toggleMenu}>Wanted</a>
+      <a href="/#how-it-works" onclick={toggleMenu}>How it Works</a>
+      <a href="/#features" onclick={toggleMenu}>Features</a>
+      <a href="/#app" onclick={toggleMenu}>Mobile App</a>
       <a
         href={GITHUB_ORG_LINK}
         target="_blank"
