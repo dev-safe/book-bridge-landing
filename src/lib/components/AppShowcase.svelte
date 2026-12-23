@@ -1,178 +1,299 @@
 <script>
-  import { Apple } from "lucide-svelte";
-  import playBadge from "$lib/assets/google-play-badge.png";
-  import { PLAY_STORE_LINK } from "$lib/links";
+  import { ArrowRight, CheckCircle2, Globe } from "lucide-svelte";
+  import heroHome from "$lib/assets/hero-home.jpg";
+  import screenBundle from "$lib/assets/screen-bundle.jpg";
+  import googlePlayBadge from "$lib/assets/google-play-badge.png";
+  import { PLAY_STORE_LINK } from "$lib/links.js";
 </script>
 
 <section id="app" class="app-showcase">
-  <div class="container showcase-box">
-    <div class="showcase-content">
-      <h2>Your Library in Your Pocket</h2>
-      <p>
-        BookBridge is now live on Google Play. Install it free and join
-        students across Cameroon buying and selling textbooks.
-      </p>
-      <div class="store-buttons">
-        <a
-          href={PLAY_STORE_LINK}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="play-badge-link"
-        >
-          <img
-            src={playBadge}
-            alt="Get it on Google Play"
-            width="646"
-            height="250"
-            class="play-badge"
-          />
-        </a>
-        <!-- Placeholder for App Store -->
-        <button class="store-btn other" disabled>
-          <Apple size={24} />
-          <div class="btn-text">
-            <span>Coming soon to</span>
-            <strong>App Store</strong>
+  <div class="container">
+    <div class="showcase-card">
+      <div class="showcase-bg" aria-hidden="true"></div>
+
+      <div class="showcase-copy">
+        <span class="showcase-eyebrow">Android &amp; Web Catalog</span>
+        <h2>Take BookBridge to campus today.</h2>
+        <p>
+          Free to browse, free to list, and free to revise offline. Built to stay fast even on older Android phones and low-bandwidth connections across Cameroon.
+        </p>
+
+        <ul class="benefits">
+          <li><CheckCircle2 size={16} /><span>Lightweight &amp; bilingual (English &amp; Français)</span></li>
+          <li><CheckCircle2 size={16} /><span>Offline GCE &amp; BAC flashcards with daily streaks</span></li>
+          <li><CheckCircle2 size={16} /><span>Full live catalog works right in Safari &amp; Chrome</span></li>
+        </ul>
+
+        <div class="cta-group">
+          <a
+            href={PLAY_STORE_LINK}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="play-link"
+            aria-label="Get BookBridge on Google Play"
+          >
+            <img
+              src={googlePlayBadge}
+              alt="Get it on Google Play"
+              class="play-badge"
+              width="168"
+              height="50"
+            />
+          </a>
+
+          <a href="/books" class="web-cta">
+            <Globe size={17} />
+            <span>Browse Books on Web</span>
+            <ArrowRight size={16} />
+          </a>
+        </div>
+
+        <p class="ios-note">
+          iOS native app coming soon — iPhone &amp; desktop users can browse the full catalog on web today.
+        </p>
+      </div>
+
+      <div class="showcase-phones" aria-hidden="true">
+        <div class="tilt-phone left">
+          <div class="phone-status-mask compact">
+            <span>9:41</span>
+            <span class="status-battery"></span>
           </div>
-        </button>
+          <img src={screenBundle} alt="" loading="lazy" decoding="async" />
+        </div>
+        <div class="tilt-phone right">
+          <div class="phone-status-mask compact">
+            <span>9:41</span>
+            <span class="status-battery"></span>
+          </div>
+          <img src={heroHome} alt="" loading="lazy" decoding="async" />
+        </div>
       </div>
     </div>
   </div>
 </section>
 
 <style>
-  /* App Showcase */
   .app-showcase {
     padding: 2rem 0 6rem;
-    background-color: var(--bg-primary);
-    transition: background-color 0.3s ease;
   }
 
-  .showcase-box {
-    background-color: var(--scholar-blue);
-    border-radius: 40px;
-    padding: 6rem;
-    text-align: center;
-    color: white;
-    background-image: linear-gradient(
-      135deg,
-      rgba(255, 255, 255, 0.15) 0%,
-      rgba(0, 0, 0, 0.2) 100%
-    );
-    box-shadow: var(--shadow-lg);
-    border: 1px solid var(--border-subtle);
-  }
-
-  .showcase-content h2 {
-    font-size: 3rem;
-    margin-bottom: 1.5rem;
-    color: white;
-  }
-
-  .showcase-content p {
-    font-size: 1.25rem;
-    margin-bottom: 3rem;
-    opacity: 0.9;
-    max-width: 600px;
-    margin-left: auto;
-    margin-right: auto;
-    color: rgba(255, 255, 255, 0.9);
-  }
-
-  .store-buttons {
-    display: flex;
-    justify-content: center;
+  .showcase-card {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.25fr 0.9fr;
+    gap: 2.5rem;
     align-items: center;
-    gap: 1.5rem;
-    flex-wrap: wrap;
+    padding: 3.5rem 3.5rem 0;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #102a56 0%, #1a4d8c 55%, #0f766e 100%);
+    color: #ffffff;
+    overflow: hidden;
+    box-shadow: 0 28px 64px rgba(15, 42, 86, 0.25);
   }
 
-  .play-badge-link {
-    display: inline-flex;
-    border-radius: 12px;
-    transition: transform 0.3s ease;
+  .showcase-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 85% 20%, rgba(52, 211, 153, 0.24), transparent 45%),
+      radial-gradient(circle at 12% 88%, rgba(96, 165, 250, 0.22), transparent 40%);
+    pointer-events: none;
   }
 
-  .play-badge-link:hover {
-    transform: translateY(-3px);
+  .showcase-copy {
+    position: relative;
+    z-index: 2;
+    padding-bottom: 3.5rem;
   }
 
-  .play-badge-link:focus-visible {
-    outline: 3px solid white;
-    outline-offset: 2px;
+  .showcase-eyebrow {
+    display: inline-block;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.34rem 0.85rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #e0f2fe;
+    margin-bottom: 1.15rem;
   }
 
-  /* Offsets the official badge's built-in transparent clear space. */
-  .play-badge {
-    display: block;
-    height: 96px;
-    width: auto;
-    margin: -16px;
+  .showcase-copy h2 {
+    font-size: clamp(2rem, 3.2vw, 2.7rem);
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 0.9rem;
+    letter-spacing: -0.03em;
   }
 
-  .store-btn {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    background: var(--bg-card);
-    color: var(--text-primary);
-    padding: 0.8rem 1.8rem;
-    border-radius: 12px;
-    text-decoration: none;
-    transition: all 0.3s ease;
-    border: 1px solid var(--border-color);
-    box-shadow: var(--shadow-md);
+  .showcase-copy > p {
+    font-size: 1.03rem;
+    line-height: 1.65;
+    color: rgba(241, 245, 249, 0.88);
+    max-width: 520px;
+    margin-bottom: 1.4rem;
   }
 
-  .store-btn.other {
-    opacity: 0.7;
-    cursor: not-allowed;
-    background: var(--bg-tertiary);
-    color: var(--text-muted);
-  }
-
-  .btn-text {
+  .benefits {
+    list-style: none;
     display: flex;
     flex-direction: column;
-    text-align: left;
+    gap: 0.55rem;
+    margin-bottom: 2rem;
   }
 
-  .btn-text span {
-    font-size: 0.75rem;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
+  .benefits li {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 0.94rem;
+    color: #f8fafc;
+    font-weight: 500;
   }
 
-  .btn-text strong {
-    font-size: 1rem;
-    font-weight: 700;
+  .benefits li :global(svg) {
+    color: #6ee7b7;
+    flex-shrink: 0;
   }
 
-  @media (max-width: 768px) {
-    .showcase-box {
-      padding: 3rem 1.5rem;
-      border-radius: 24px;
+  .cta-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.9rem;
+    margin-bottom: 1rem;
+  }
+
+  .play-link {
+    display: inline-flex;
+    align-items: center;
+    line-height: 0;
+  }
+
+  .play-link:hover {
+    transform: translateY(-2px);
+  }
+
+  .play-badge {
+    height: 68px;
+    width: auto;
+    margin: -10px -13px;
+    display: block;
+    filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.28));
+  }
+
+  .web-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.78rem 1.3rem;
+    border-radius: 10px;
+    font-size: 0.94rem;
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .web-cta:hover {
+    background: rgba(255, 255, 255, 0.24);
+    transform: translateY(-2px);
+  }
+
+  .ios-note {
+    font-size: 0.82rem;
+    color: rgba(226, 232, 240, 0.76);
+    margin: 0;
+  }
+
+  .showcase-phones {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    min-height: 360px;
+  }
+
+  .tilt-phone {
+    position: relative;
+    width: 196px;
+    border-radius: 26px 26px 0 0;
+    overflow: hidden;
+    border: 6px solid #0b1220;
+    border-bottom: none;
+    box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.3);
+    background: #1a4d8c;
+    aspect-ratio: 460 / 740;
+  }
+
+  .tilt-phone img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    display: block;
+  }
+
+  .tilt-phone.left {
+    transform: translateX(18px) rotate(-6deg) translateY(20px);
+    z-index: 1;
+  }
+
+  .tilt-phone.right {
+    transform: translateX(-16px) rotate(4deg) translateY(6px);
+    z-index: 2;
+  }
+
+  .phone-status-mask.compact {
+    height: 5.8%;
+    font-size: 0.5rem;
+    padding: 0 9%;
+  }
+
+  @media (max-width: 980px) {
+    .showcase-card {
+      grid-template-columns: 1fr;
+      padding: 2.75rem 2rem 0;
+      text-align: center;
     }
 
-    .showcase-content h2 {
-      font-size: 2.2rem;
+    .showcase-copy {
+      padding-bottom: 1.5rem;
     }
 
-    .showcase-content p {
-      font-size: 1rem;
+    .showcase-copy > p {
+      margin-left: auto;
+      margin-right: auto;
     }
 
-    .store-buttons {
-      flex-direction: column;
-      align-items: stretch;
-    }
-
-    .store-btn {
+    .benefits li,
+    .cta-group {
       justify-content: center;
     }
 
-    .play-badge-link {
-      align-self: center;
+    .showcase-phones {
+      min-height: 280px;
+    }
+
+    .tilt-phone {
+      width: 160px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .showcase-card {
+      padding: 2.25rem 1.25rem 0;
+      border-radius: 22px;
+    }
+
+    .tilt-phone {
+      width: 138px;
     }
   }
 </style>

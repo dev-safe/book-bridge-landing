@@ -10,36 +10,39 @@
   function toggleMenu() {
     isMenuOpen = !isMenuOpen;
   }
+
+  function closeMenu() {
+    isMenuOpen = false;
+  }
 </script>
 
-<nav class:scrolled={scrollY > 10}>
+<nav class:scrolled={scrollY > 12}>
   <div class="container nav-content">
-    <a href="/" class="logo">
-      <div class="logo-icon">
-        <img src={logo} alt="BookBridge Logo" class="bookbridge-logo" />
-      </div>
+    <a href="/" class="logo" onclick={closeMenu}>
+      <img src={logo} alt="BookBridge logo" class="bookbridge-logo" />
       <span>BookBridge</span>
     </a>
 
-    <!-- Desktop Nav -->
     <div class="desktop-links">
       <a href="/books">Browse Books</a>
       <a href="/wanted">Wanted</a>
-      <a href="/#how-it-works">How it Works</a>
+      <a href="/#flashcards">Flashcards</a>
       <a href="/#features">Features</a>
-      <a href="/#app">App</a>
+      <a href="/#founder">Founder</a>
 
-      <!-- Theme Switcher Button -->
-      <button 
-        class="theme-toggle-btn"
+      <div class="nav-divider" aria-hidden="true"></div>
+
+      <button
+        type="button"
+        class="icon-btn"
         onclick={() => theme.toggle()}
-        aria-label="Toggle theme"
-        title={theme.current === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+        aria-label="Toggle color theme"
+        title={theme.current === "dark" ? "Switch to light mode" : "Switch to dark mode"}
       >
-        {#if theme.current === 'dark'}
-          <Sun size={20} class="theme-icon sun" />
+        {#if theme.current === "dark"}
+          <Sun size={18} />
         {:else}
-          <Moon size={20} class="theme-icon moon" />
+          <Moon size={18} />
         {/if}
       </button>
 
@@ -47,240 +50,242 @@
         href={GITHUB_ORG_LINK}
         target="_blank"
         rel="noopener noreferrer"
+        aria-label="BookBridge on GitHub"
         title="GitHub"
-        class="social-link nav-github"
+        class="icon-btn"
       >
-        <Github size={20} />
+        <Github size={18} />
       </a>
+
       <a
         href={PLAY_STORE_LINK}
         target="_blank"
         rel="noopener noreferrer"
-        class="btn-primary"
-        style="text-decoration: none; display: flex; align-items: center; gap: 8px;"
+        class="btn-primary nav-cta"
       >
-        <Download size={18} /> Get the App
+        <Download size={16} />
+        <span>Get the App</span>
       </a>
     </div>
 
-    <!-- Mobile Action Group -->
     <div class="mobile-actions">
-      <button 
-        class="theme-toggle-btn mobile"
+      <button
+        type="button"
+        class="icon-btn"
         onclick={() => theme.toggle()}
-        aria-label="Toggle theme"
+        aria-label="Toggle color theme"
       >
-        {#if theme.current === 'dark'}
-          <Sun size={20} />
+        {#if theme.current === "dark"}
+          <Sun size={18} />
         {:else}
-          <Moon size={20} />
+          <Moon size={18} />
         {/if}
       </button>
 
-      <button class="mobile-toggle" onclick={toggleMenu} aria-label="Toggle menu">
+      <button
+        type="button"
+        class="icon-btn mobile-toggle"
+        onclick={toggleMenu}
+        aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+        aria-expanded={isMenuOpen}
+      >
         {#if isMenuOpen}
-          <X size={24} />
+          <X size={20} />
         {:else}
-          <Menu size={24} />
+          <Menu size={20} />
         {/if}
       </button>
     </div>
   </div>
 
-  <!-- Mobile Menu -->
   {#if isMenuOpen}
     <div class="mobile-menu">
-      <a href="/books" onclick={toggleMenu}>Browse Books</a>
-      <a href="/wanted" onclick={toggleMenu}>Wanted</a>
-      <a href="/#how-it-works" onclick={toggleMenu}>How it Works</a>
-      <a href="/#features" onclick={toggleMenu}>Features</a>
-      <a href="/#app" onclick={toggleMenu}>Mobile App</a>
-      <a
-        href={GITHUB_ORG_LINK}
-        target="_blank"
-        rel="noopener noreferrer"
-        onclick={toggleMenu}
-        style="display: flex; align-items: center; gap: 8px;"
-      >
-        <Github size={24} /> GitHub
-      </a>
-      <a
-        href={PLAY_STORE_LINK}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="btn-primary"
-        style="text-decoration: none; width: 100%; text-align: center;"
-        onclick={toggleMenu}
-      >
-        Get it on Google Play
-      </a>
+      <a href="/books" onclick={closeMenu}>Browse Books</a>
+      <a href="/wanted" onclick={closeMenu}>Wanted Board</a>
+      <a href="/#flashcards" onclick={closeMenu}>Offline Flashcards</a>
+      <a href="/#features" onclick={closeMenu}>Features</a>
+      <a href="/#how-it-works" onclick={closeMenu}>How It Works</a>
+      <a href="/#founder" onclick={closeMenu}>Founder</a>
+
+      <div class="mobile-menu-footer">
+        <a
+          href={PLAY_STORE_LINK}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-primary mobile-cta"
+          onclick={closeMenu}
+        >
+          <Download size={18} />
+          <span>Get it on Google Play</span>
+        </a>
+        <a
+          href={GITHUB_ORG_LINK}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-secondary mobile-cta"
+          onclick={closeMenu}
+        >
+          <Github size={18} />
+          <span>GitHub</span>
+        </a>
+      </div>
     </div>
   {/if}
 </nav>
 
 <style>
-  /* Navbar Styles */
   nav {
     position: fixed;
     top: 0;
     left: 0;
     right: 0;
     z-index: 1000;
-    padding: 1.2rem 0;
-    transition: all 0.3s ease;
+    padding: 0.95rem 0;
+    transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, padding 0.25s ease;
     background-color: transparent;
+    border-bottom: 1px solid transparent;
   }
 
   nav.scrolled {
     background-color: var(--nav-bg-scrolled);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    padding: 0.8rem 0;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    padding: 0.65rem 0;
     box-shadow: var(--shadow-sm);
-    border-bottom: 1px solid var(--border-subtle);
+    border-bottom-color: var(--border-subtle);
   }
 
   .nav-content {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 1rem;
   }
 
   .logo {
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    gap: 0.8rem;
-    font-size: 1.3rem;
-    font-weight: 700;
+    gap: 0.65rem;
+    font-size: 1.25rem;
+    font-weight: 800;
     color: var(--scholar-blue);
     font-family: var(--font-header);
-    letter-spacing: -0.5px;
-    text-decoration: none;
+    letter-spacing: -0.03em;
+    z-index: 1002;
   }
 
   .bookbridge-logo {
     height: 32px;
-    width: auto;
-    border-radius: 8px;
+    width: 32px;
+    object-fit: cover;
+    border-radius: 9px;
+    box-shadow: 0 2px 8px rgba(26, 77, 140, 0.18);
   }
 
-  .logo-icon {
-    background-color: transparent;
-    padding: 0;
-    border-radius: 0;
-  }
-
-  /* Desktop Nav */
   .desktop-links {
     display: flex;
     align-items: center;
-    gap: 2rem;
+    gap: 0.35rem;
   }
 
-  .desktop-links a:not(.btn-primary) {
+  .desktop-links > a:not(.btn-primary):not(.icon-btn) {
     font-weight: 500;
-    font-size: 0.95rem;
-    color: var(--text-primary);
-    position: relative;
-    text-decoration: none;
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    padding: 0.45rem 0.78rem;
+    border-radius: 999px;
   }
 
-  .desktop-links a:not(.btn-primary):hover {
+  .desktop-links > a:not(.btn-primary):not(.icon-btn):hover {
     color: var(--scholar-blue);
+    background: var(--scholar-blue-light);
   }
 
-  /* Theme Toggle Button */
-  .theme-toggle-btn {
-    display: flex;
+  .nav-divider {
+    width: 1px;
+    height: 22px;
+    background: var(--border-color);
+    margin: 0 0.55rem;
+  }
+
+  .icon-btn {
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 40px;
-    height: 40px;
-    border-radius: 12px;
-    background: var(--bg-tertiary);
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: var(--bg-card);
     color: var(--text-primary);
-    border: 1px solid var(--border-subtle);
-    cursor: pointer;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid var(--border-color);
   }
 
-  .theme-toggle-btn:hover {
-    background: var(--scholar-blue-light);
+  .icon-btn:hover {
+    border-color: var(--scholar-blue);
     color: var(--scholar-blue);
-    transform: rotate(15deg) scale(1.05);
+    background: var(--scholar-blue-light);
+  }
+
+  .nav-cta {
+    margin-left: 0.45rem;
+    padding: 0.6rem 1.15rem;
+    font-size: 0.9rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(26, 77, 140, 0.18);
   }
 
   .mobile-actions {
     display: none;
     align-items: center;
-    gap: 0.8rem;
-  }
-
-  /* Mobile Menu Toggle */
-  .mobile-toggle {
-    background: transparent;
-    border: none;
-    color: var(--text-primary);
-    cursor: pointer;
-    z-index: 1001;
+    gap: 0.55rem;
+    z-index: 1002;
   }
 
   .mobile-menu {
     position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
+    inset: 0;
     background: var(--bg-secondary);
     display: flex;
     flex-direction: column;
-    align-items: center;
     justify-content: center;
-    gap: 2rem;
-    padding: 2rem;
-    z-index: 999;
+    gap: 0.35rem;
+    padding: 5.5rem 1.5rem 2.5rem;
+    z-index: 1001;
+    overflow-y: auto;
   }
 
-  .mobile-menu a {
-    font-size: 1.25rem;
+  .mobile-menu > a {
+    font-family: var(--font-header);
+    font-size: 1.35rem;
+    font-weight: 700;
     color: var(--text-primary);
-    font-weight: 600;
-    text-decoration: none;
+    padding: 0.85rem 1rem;
+    border-radius: 12px;
   }
 
-  .social-link {
-    display: flex;
-    align-items: center;
-    color: var(--text-primary);
-    transition: all 0.3s ease;
-    text-decoration: none;
-  }
-
-  .social-link:hover {
+  .mobile-menu > a:hover {
+    background: var(--scholar-blue-light);
     color: var(--scholar-blue);
-    transform: translateY(-3px);
   }
 
-  @media (max-width: 768px) {
+  .mobile-menu-footer {
+    margin-top: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .mobile-cta {
+    width: 100%;
+    padding: 0.9rem 1.25rem;
+  }
+
+  @media (max-width: 900px) {
     .desktop-links {
       display: none;
     }
     .mobile-actions {
       display: flex;
-    }
-  }
-
-  @media (max-width: 400px) {
-    nav {
-      padding: 0.8rem 0;
-    }
-
-    .logo {
-      font-size: 1.1rem;
-    }
-
-    .bookbridge-logo {
-      height: 28px;
     }
   }
 </style>
