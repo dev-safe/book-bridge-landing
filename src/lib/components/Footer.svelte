@@ -1,7 +1,8 @@
 <script>
-  import { Github, MessageCircle, Linkedin, Youtube, Instagram, Facebook } from "lucide-svelte";
+  import { Github, MessageCircle, Linkedin, Youtube, Instagram, Facebook, Globe } from "lucide-svelte";
   import logo from "$lib/assets/logo.png";
   import {
+    DEVSAFE_SITE_LINK,
     GITHUB_ORG_LINK,
     WHATSAPP_COMMUNITY_LINK,
     LINKEDIN_PROFILE_LINK,
@@ -95,7 +96,11 @@
         <a href="/#app">Download</a>
       </div>
       <div class="link-column">
-        <h3>Support</h3>
+        <h3>Company</h3>
+        <a href={DEVSAFE_SITE_LINK} target="_blank" rel="noopener noreferrer" class="devsafe-footer-link">
+          <Globe size={14} />
+          <span>DevSafe (devsafe.cm)</span>
+        </a>
         <a href="/#how-it-works">How It Works</a>
         <a href="/#founder">About Founder</a>
         <a href={WHATSAPP_COMMUNITY_LINK} target="_blank" rel="noopener noreferrer">Community</a>
@@ -110,7 +115,16 @@
   </div>
 
   <div class="container footer-bottom">
-    <p>&copy; {new Date().getFullYear()} BookBridge by DevSafe &middot; Built in Cameroon for Cameroonian Students.</p>
+    <p>
+      &copy; {new Date().getFullYear()} BookBridge — A
+      <a
+        href={DEVSAFE_SITE_LINK}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="devsafe-credit"
+      >DevSafe</a>
+      Product &middot; Built in Cameroon for Cameroonian Students.
+    </p>
   </div>
 </footer>
 
@@ -205,6 +219,30 @@
   .link-column a:hover {
     color: var(--scholar-blue);
     transform: translateX(2px);
+  }
+
+  .devsafe-footer-link {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 0.4rem;
+    font-weight: 600;
+    color: var(--scholar-blue) !important;
+  }
+
+  .devsafe-credit {
+    color: var(--scholar-blue);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: rgba(26, 77, 140, 0.35);
+    text-underline-offset: 3px;
+  }
+
+  .devsafe-credit:hover {
+    text-decoration-color: var(--scholar-blue);
+  }
+
+  :global([data-theme="dark"]) .devsafe-credit {
+    text-decoration-color: rgba(96, 165, 250, 0.45);
   }
 
   .footer-bottom {

@@ -1,9 +1,9 @@
 <script>
-  import { Search, ArrowRight, Trophy, WifiOff, Package } from "lucide-svelte";
+  import { Search, ArrowRight, Trophy, WifiOff, Package, ExternalLink } from "lucide-svelte";
   import heroHome from "$lib/assets/hero-home.jpg";
   import heroFlashcard from "$lib/assets/hero-flashcard.jpg";
   import googlePlayBadge from "$lib/assets/google-play-badge.png";
-  import { PLAY_STORE_LINK } from "$lib/links.js";
+  import { DEVSAFE_SITE_LINK, PLAY_STORE_LINK } from "$lib/links.js";
 
   /** @type {{ availableCount?: number }} */
   let { availableCount = 0 } = $props();
@@ -91,6 +91,20 @@
           <ArrowRight size={16} />
         </a>
       </div>
+
+      <p class="devsafe-byline">
+        A flagship product by
+        <a
+          href={DEVSAFE_SITE_LINK}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="devsafe-inline"
+        >
+          <span>DevSafe</span>
+          <ExternalLink size={12} />
+        </a>
+        · Yaoundé, Cameroon
+      </p>
     </div>
 
     <div class="hero-visual" aria-label="BookBridge mobile app preview">
@@ -403,6 +417,35 @@
     color: var(--emerald-green);
   }
 
+  .devsafe-byline {
+    margin-top: 1.1rem;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem;
+  }
+
+  .devsafe-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-weight: 600;
+    color: var(--scholar-blue);
+    text-decoration: underline;
+    text-decoration-color: rgba(26, 77, 140, 0.35);
+    text-underline-offset: 3px;
+  }
+
+  .devsafe-inline:hover {
+    text-decoration-color: var(--scholar-blue);
+  }
+
+  :global([data-theme="dark"]) .devsafe-inline {
+    text-decoration-color: rgba(96, 165, 250, 0.45);
+  }
+
   /* Visual phone showcase */
   .hero-visual {
     position: relative;
@@ -551,7 +594,8 @@
 
     .badge-row,
     .quick-filters,
-    .hero-actions {
+    .hero-actions,
+    .devsafe-byline {
       justify-content: center;
     }
 

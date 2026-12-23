@@ -8,7 +8,7 @@
   import Founder from "$lib/components/Founder.svelte";
   import AppShowcase from "$lib/components/AppShowcase.svelte";
   import { escapeJsonLd, SITE_URL } from "$lib/catalog.js";
-  import { PLAY_STORE_LINK } from "$lib/links.js";
+  import { DEVSAFE_SITE_LINK, PLAY_STORE_LINK } from "$lib/links.js";
 
   /** @type {{ data: import('./$types').PageData }} */
   let { data } = $props();
@@ -32,10 +32,15 @@
       price: "0",
       priceCurrency: "XAF",
     },
+    creator: {
+      "@type": "Organization",
+      name: "DevSafe",
+      url: DEVSAFE_SITE_LINK,
+    },
     publisher: {
       "@type": "Organization",
       name: "DevSafe",
-      url: SITE_URL,
+      url: DEVSAFE_SITE_LINK,
     },
   });
 </script>

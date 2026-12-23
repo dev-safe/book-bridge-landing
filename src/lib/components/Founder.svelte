@@ -8,9 +8,12 @@
     Trophy,
     Smartphone,
     GraduationCap,
+    Globe,
+    ExternalLink,
   } from "lucide-svelte";
   import founderImg from "$lib/assets/Founder.jpg";
   import {
+    DEVSAFE_SITE_LINK,
     LINKEDIN_PROFILE_LINK,
     YOUTUBE_CHANNEL_LINK,
     INSTAGRAM_PROFILE_LINK,
@@ -39,7 +42,16 @@
       <div class="founder-bio-col">
         <div class="founder-heading">
           <h3>Verla Berinyuy Ndey</h3>
-          <p class="role">Founder &amp; CEO of DevSafe · Creator of BookBridge &amp; DCT Lab</p>
+          <p class="role">
+            Founder &amp; CEO of
+            <a
+              href={DEVSAFE_SITE_LINK}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="devsafe-link"
+            >DevSafe</a>
+            · Creator of BookBridge &amp; DCT Lab
+          </p>
         </div>
 
         <div class="recognition-row">
@@ -66,13 +78,32 @@
             After passing my GCE O-Level and A-Level exams, I was left with stacks of good textbooks and pamphlets — and no trusted way to pass them to younger students who needed them. Every school year in Cameroon, families stretch budgets for new books while identical copies collect dust on a shelf two streets away.
           </p>
           <p>
-            Through <strong>DevSafe</strong>, I built BookBridge to fix what was missing: <strong>trust, local proximity, zero-barrier swaps and donations, and offline exam revision</strong>. Alongside my <strong>DCT Lab</strong> YouTube channel teaching GCE A-Level Computer Science and cybersecurity, BookBridge v1.9 is now live on Google Play and on the web.
+            Through
+            <a
+              href={DEVSAFE_SITE_LINK}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="devsafe-link"
+            ><strong>DevSafe</strong></a>,
+            I built BookBridge to fix what was missing: <strong>trust, local proximity, zero-barrier swaps and donations, and offline exam revision</strong>. Alongside my <strong>DCT Lab</strong> YouTube channel teaching GCE A-Level Computer Science and cybersecurity, BookBridge v1.9 is now live on Google Play and on the web.
           </p>
         </div>
 
         <div class="social-row">
           <span class="connect-label">Connect:</span>
           <div class="social-links">
+            <a
+              href={DEVSAFE_SITE_LINK}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="devsafe-pill"
+              aria-label="Visit DevSafe website"
+              title="devsafe.cm"
+            >
+              <Globe size={16} />
+              <span>devsafe.cm</span>
+              <ExternalLink size={13} />
+            </a>
             <a href={LINKEDIN_PROFILE_LINK} target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="LinkedIn" title="LinkedIn">
               <Linkedin size={18} />
             </a>
@@ -175,6 +206,42 @@
     font-weight: 600;
     color: var(--scholar-blue);
     margin-bottom: 1.1rem;
+  }
+
+  .devsafe-link {
+    color: var(--scholar-blue);
+    text-decoration: underline;
+    text-decoration-color: rgba(26, 77, 140, 0.35);
+    text-underline-offset: 3px;
+  }
+
+  .devsafe-link:hover {
+    text-decoration-color: var(--scholar-blue);
+  }
+
+  :global([data-theme="dark"]) .devsafe-link {
+    text-decoration-color: rgba(96, 165, 250, 0.45);
+  }
+
+  .devsafe-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+    height: 40px;
+    padding: 0 0.9rem;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    background: var(--scholar-blue-light);
+    color: var(--scholar-blue);
+    border: 1px solid rgba(26, 77, 140, 0.22);
+  }
+
+  .devsafe-pill:hover {
+    background: var(--btn-primary-bg);
+    color: var(--btn-primary-text);
+    border-color: var(--btn-primary-bg);
+    transform: translateY(-2px);
   }
 
   .recognition-row {
