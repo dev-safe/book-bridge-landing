@@ -1,103 +1,92 @@
 <script>
-  import { Github, Linkedin, Youtube, Instagram, Facebook } from "lucide-svelte";
+  import {
+    Github,
+    Linkedin,
+    Youtube,
+    Instagram,
+    Facebook,
+    Trophy,
+    Smartphone,
+    GraduationCap,
+  } from "lucide-svelte";
   import founderImg from "$lib/assets/Founder.jpg";
-  import { 
+  import {
     LINKEDIN_PROFILE_LINK,
     YOUTUBE_CHANNEL_LINK,
     INSTAGRAM_PROFILE_LINK,
-    FACEBOOK_PAGE_LINK
-  } from "$lib/links";
+    FACEBOOK_PAGE_LINK,
+  } from "$lib/links.js";
 </script>
 
 <section id="founder" class="founder-section">
   <div class="container">
     <div class="section-header">
-      <span class="section-tag">The Visionary</span>
-      <h2>Behind BookBridge</h2>
-      <p>Empowering students in Cameroon through technology and community-driven circular economy.</p>
+      <span class="section-eyebrow">The Builder Behind BookBridge</span>
+      <h2 class="section-heading">Built by a student, for students.</h2>
+      <p class="section-subcopy centered">
+        Solving a textbook access problem lived firsthand across Cameroon's Anglophone and university systems.
+      </p>
     </div>
 
-    <div class="founder-grid">
-      <div class="founder-image-container">
-        <div class="image-wrapper">
-          <img src={founderImg} alt="VERLA BERINYUY" class="founder-image" />
-          <div class="badge">Mr.DCT</div>
+    <div class="founder-card">
+      <div class="founder-photo-col">
+        <div class="photo-frame">
+          <img src={founderImg} alt="Verla Berinyuy Ndey (Mr. DCT), founder of BookBridge and DevSafe" loading="lazy" decoding="async" />
+          <div class="handle-badge">Mr. DCT</div>
         </div>
-        <div class="decorator-blob-1"></div>
-        <div class="decorator-blob-2"></div>
       </div>
 
-      <div class="founder-info">
-        <div class="founder-header">
-          <h3>VERLA BERINYUY NDEY</h3>
-          <span class="title">Founder & Lead Developer</span>
+      <div class="founder-bio-col">
+        <div class="founder-heading">
+          <h3>Verla Berinyuy Ndey</h3>
+          <p class="role">Founder &amp; CEO of DevSafe · Creator of BookBridge &amp; DCT Lab</p>
         </div>
 
-        <div class="founder-quote">
-          <blockquote>
-            "Bridging the Textbook Gap. One Student at a Time."
-          </blockquote>
+        <div class="recognition-row">
+          <span class="rec-chip orange">
+            <Trophy size={14} />
+            <span>3rd Place · ICT for Africa Tech Challenge 2026</span>
+          </span>
+          <span class="rec-chip emerald">
+            <Smartphone size={14} />
+            <span>v1.9 Live on Google Play</span>
+          </span>
+          <span class="rec-chip blue">
+            <GraduationCap size={14} />
+            <span>ICT University Yaoundé</span>
+          </span>
         </div>
 
-        <div class="founder-bio">
+        <blockquote>
+          "Bridging the textbook gap — one student, one class pack, and one exam streak at a time."
+        </blockquote>
+
+        <div class="bio-copy">
           <p>
-            My name is <strong>Verla Berinyuy Ndey</strong> — I go by <strong>Mr. DCT</strong> (which stands for <em>Deep Code Thinking</em>). I'm a cybersecurity and software engineering student at ICT University, a self-taught full-stack developer, and the founder of BookBridge.
+            After passing my GCE O-Level and A-Level exams, I was left with stacks of good textbooks and pamphlets — and no trusted way to pass them to younger students who needed them. Every school year in Cameroon, families stretch budgets for new books while identical copies collect dust on a shelf two streets away.
           </p>
           <p>
-            This mission is deeply personal. After passing my O-Level and A-Level GCE Exams in high school, I found myself with stacks of unused textbooks and pamphlets, but no way to find the students who needed them. Every year, over 2 million students in Cameroon need textbooks they cannot afford — while other students have those exact books sitting unused on their shelves. The solution exists, but what was missing was <strong>trust</strong>.
-          </p>
-          <p>
-            I built BookBridge specifically for Cameroonian students to solve this. Equipped with secure mobile money escrow payments, verified seller ratings, and real-time social impact tracking, BookBridge is live at version 1.5.0 on GitHub, with over 50+ real students already actively using the platform.
+            Through <strong>DevSafe</strong>, I built BookBridge to fix what was missing: <strong>trust, local proximity, zero-barrier swaps and donations, and offline exam revision</strong>. Alongside my <strong>DCT Lab</strong> YouTube channel teaching GCE A-Level Computer Science and cybersecurity, BookBridge v1.9 is now live on Google Play and on the web.
           </p>
         </div>
 
-        <div class="social-links-wrapper">
-          <span class="connect-label">Connect with Mr.DCT:</span>
+        <div class="social-row">
+          <span class="connect-label">Connect:</span>
           <div class="social-links">
-            <a 
-              href={LINKEDIN_PROFILE_LINK} 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              class="social-btn linkedin"
-              title="LinkedIn"
-            >
-              <Linkedin size={20} />
+            <a href={LINKEDIN_PROFILE_LINK} target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="LinkedIn" title="LinkedIn">
+              <Linkedin size={18} />
             </a>
-            <a 
-              href="https://github.com/DCT-Berinyuy" 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              class="social-btn github"
-              title="GitHub"
-            >
-              <Github size={20} />
+            <a href="https://github.com/DCT-Berinyuy" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="GitHub" title="GitHub">
+              <Github size={18} />
             </a>
-            <a 
-              href={YOUTUBE_CHANNEL_LINK} 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              class="social-btn youtube"
-              title="YouTube"
-            >
-              <Youtube size={20} />
+            <a href={YOUTUBE_CHANNEL_LINK} target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="YouTube" title="DCT Lab on YouTube">
+              <Youtube size={18} />
             </a>
-            <a 
-              href={INSTAGRAM_PROFILE_LINK} 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              class="social-btn instagram"
-              title="Instagram"
-            >
-              <Instagram size={20} />
+            <a href={INSTAGRAM_PROFILE_LINK} target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Instagram" title="Instagram">
+              <Instagram size={18} />
             </a>
-            <a 
-              href={FACEBOOK_PAGE_LINK} 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              class="social-btn facebook"
-              title="Facebook"
-            >
-              <Facebook size={20} />
+            <a href={FACEBOOK_PAGE_LINK} target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Facebook" title="Facebook">
+              <Facebook size={18} />
             </a>
           </div>
         </div>
@@ -108,310 +97,198 @@
 
 <style>
   .founder-section {
-    padding: 8rem 0;
-    background-color: var(--bg-primary);
-    position: relative;
-    overflow: hidden;
-    transition: background-color 0.3s ease;
-  }
-
-  .section-tag {
-    display: inline-block;
-    color: var(--scholar-blue);
-    font-weight: 600;
-    font-size: 0.9rem;
-    padding: 0.3rem 1rem;
-    background-color: var(--scholar-blue-light);
-    border-radius: 20px;
-    margin-bottom: 1rem;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
+    padding: 5.5rem 0;
+    background: var(--bg-primary);
   }
 
   .section-header {
     text-align: center;
-    margin-bottom: 5rem;
+    max-width: 640px;
+    margin: 0 auto 3rem;
   }
 
-  .section-header h2 {
-    font-size: 2.5rem;
-    margin-bottom: 1rem;
-    color: var(--text-primary);
-  }
-
-  .section-header p {
-    color: var(--text-secondary);
-    font-size: 1.1rem;
-    max-width: 600px;
+  .centered {
     margin: 0 auto;
   }
 
-  .founder-grid {
+  .founder-card {
     display: grid;
-    grid-template-columns: 1.1fr 1.9fr;
-    gap: 5rem;
+    grid-template-columns: 0.9fr 1.6fr;
+    gap: 3.25rem;
     align-items: center;
-    max-width: 1100px;
+    max-width: 1080px;
     margin: 0 auto;
-    background: var(--bg-card);
+    padding: 3rem;
     border-radius: 28px;
-    padding: 4rem;
-    box-shadow: var(--shadow-lg);
+    background: var(--bg-card);
     border: 1px solid var(--border-color);
-    position: relative;
-    z-index: 2;
-    transition: background-color 0.3s ease, border-color 0.3s ease;
+    box-shadow: var(--shadow-lg);
   }
 
-  .founder-image-container {
-    position: relative;
-    width: 100%;
+  .founder-photo-col {
     display: flex;
     justify-content: center;
   }
 
-  .image-wrapper {
+  .photo-frame {
     position: relative;
-    border-radius: 24px;
-    overflow: hidden;
-    box-shadow: var(--shadow-md);
-    z-index: 2;
-    aspect-ratio: 4 / 5;
     width: 100%;
-    max-width: 320px;
-    border: 6px solid var(--bg-card);
+    max-width: 300px;
+    aspect-ratio: 4 / 5;
+    border-radius: 22px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-md);
   }
 
-  .founder-image {
+  .photo-frame img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.5s ease;
+    display: block;
   }
 
-  .image-wrapper:hover .founder-image {
-    transform: scale(1.05);
-  }
-
-  .badge {
+  .handle-badge {
     position: absolute;
-    bottom: 20px;
-    right: 20px;
-    background: var(--scholar-blue);
-    color: #ffffff;
-    padding: 0.5rem 1.2rem;
-    border-radius: 100px;
+    bottom: 14px;
+    right: 14px;
+    padding: 0.38rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
     font-weight: 700;
-    font-size: 0.85rem;
-    letter-spacing: 0.5px;
-    box-shadow: 0 10px 25px rgba(59, 130, 246, 0.4);
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    background: rgba(15, 23, 42, 0.82);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
   }
 
-  .decorator-blob-1 {
-    position: absolute;
-    width: 140px;
-    height: 140px;
-    background: linear-gradient(135deg, var(--emerald-green), #5cdb95);
-    border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
-    top: -20px;
-    left: -20px;
-    z-index: 1;
-    opacity: 0.2;
-    filter: blur(10px);
-    animation: blob-bounce 8s infinite alternate;
-  }
-
-  .decorator-blob-2 {
-    position: absolute;
-    width: 160px;
-    height: 160px;
-    background: linear-gradient(135deg, var(--scholar-blue), #3b82f6);
-    border-radius: 50% 50% 30% 70% / 50% 60% 40% 50%;
-    bottom: -30px;
-    right: -10px;
-    z-index: 1;
-    opacity: 0.15;
-    filter: blur(12px);
-    animation: blob-bounce 10s infinite alternate-reverse;
-  }
-
-  .founder-info {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-  }
-
-  .founder-header h3 {
-    font-size: 2rem;
-    margin-bottom: 0.3rem;
+  .founder-heading h3 {
+    font-size: clamp(1.6rem, 2.5vw, 2.05rem);
+    font-weight: 800;
     color: var(--text-primary);
-    letter-spacing: -0.5px;
+    margin-bottom: 0.3rem;
   }
 
-  .founder-header .title {
-    font-size: 1.05rem;
-    color: var(--scholar-blue);
+  .role {
+    font-size: 0.94rem;
     font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 1px;
+    color: var(--scholar-blue);
+    margin-bottom: 1.1rem;
   }
 
-  .founder-quote {
-    position: relative;
-    margin: 2rem 0;
-    padding: 1rem 0 1rem 1.8rem;
-    border-left: 4px solid var(--emerald-green);
+  .recognition-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
   }
 
-  .founder-quote blockquote {
-    font-size: 1.15rem;
-    line-height: 1.6;
+  .rec-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.38rem;
+    padding: 0.32rem 0.72rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+  }
+
+  .rec-chip.orange {
+    background: var(--bridge-orange-light);
+    color: var(--bridge-orange);
+  }
+
+  .rec-chip.emerald {
+    background: var(--emerald-light);
+    color: var(--emerald-green);
+  }
+
+  .rec-chip.blue {
+    background: var(--scholar-blue-light);
+    color: var(--scholar-blue);
+  }
+
+  blockquote {
+    font-size: 1.08rem;
+    font-weight: 600;
     font-style: italic;
     color: var(--text-primary);
-    font-weight: 500;
+    line-height: 1.55;
+    padding-left: 1.15rem;
+    border-left: 3px solid var(--emerald-green);
+    margin-bottom: 1.35rem;
   }
 
-  .founder-bio p {
-    font-size: 1.05rem;
+  .bio-copy p {
+    font-size: 0.96rem;
+    line-height: 1.68;
     color: var(--text-secondary);
-    line-height: 1.7;
-    margin-bottom: 1.2rem;
+    margin-bottom: 0.9rem;
   }
 
-  .founder-bio p:last-child {
+  .bio-copy p:last-child {
     margin-bottom: 0;
   }
 
-  .social-links-wrapper {
-    margin-top: 2.5rem;
+  .social-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.85rem;
+    margin-top: 1.65rem;
+    padding-top: 1.25rem;
     border-top: 1px solid var(--border-color);
-    padding-top: 1.5rem;
   }
 
   .connect-label {
-    display: block;
-    font-size: 0.9rem;
-    font-weight: 600;
-    color: var(--text-primary);
-    margin-bottom: 1rem;
+    font-size: 0.84rem;
+    font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
   }
 
   .social-links {
     display: flex;
-    gap: 1rem;
+    flex-wrap: wrap;
+    gap: 0.55rem;
   }
 
   .social-btn {
-    display: flex;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 44px;
-    height: 44px;
-    border-radius: 12px;
-    color: var(--text-primary);
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
     background: var(--bg-tertiary);
+    color: var(--text-primary);
     border: 1px solid var(--border-color);
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
   .social-btn:hover {
-    transform: translateY(-3px);
-    color: #ffffff;
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+    background: var(--scholar-blue-light);
+    color: var(--scholar-blue);
+    border-color: var(--scholar-blue);
+    transform: translateY(-2px);
   }
 
-  .social-btn.linkedin:hover {
-    background-color: #0077b5;
-    border-color: #0077b5;
-  }
-
-  .social-btn.github:hover {
-    background-color: #24292e;
-    border-color: #24292e;
-  }
-
-  .social-btn.youtube:hover {
-    background-color: #ff0000;
-    border-color: #ff0000;
-  }
-
-  .social-btn.instagram:hover {
-    background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
-    border-color: transparent;
-  }
-
-  .social-btn.facebook:hover {
-    background-color: #1877f2;
-    border-color: #1877f2;
-  }
-
-  @keyframes blob-bounce {
-    0% {
-      transform: translate(0, 0) scale(1);
-    }
-    100% {
-      transform: translate(15px, -15px) scale(1.08);
-    }
-  }
-
-  @media (max-width: 992px) {
-    .founder-grid {
+  @media (max-width: 900px) {
+    .founder-card {
       grid-template-columns: 1fr;
-      gap: 3.5rem;
-      padding: 3rem;
+      gap: 2.25rem;
+      padding: 2rem 1.5rem;
     }
 
-    .founder-image-container {
-      max-width: 280px;
-      margin: 0 auto;
-    }
-
-    .founder-header {
+    .founder-heading,
+    .social-row {
       text-align: center;
-    }
-
-    .founder-quote {
-      margin: 1.5rem 0;
-    }
-
-    .social-links-wrapper {
-      text-align: center;
-    }
-
-    .social-links {
       justify-content: center;
     }
-  }
 
-  @media (max-width: 768px) {
-    .founder-section {
-      padding: 5rem 0;
-    }
-
-    .section-header h2 {
-      font-size: 2rem;
-    }
-
-    .founder-header h3 {
-      font-size: 1.75rem;
-    }
-  }
-
-  @media (max-width: 480px) {
-    .founder-grid {
-      padding: 2rem 1.5rem;
-      border-radius: 20px;
-    }
-
-    .founder-bio p {
-      font-size: 0.95rem;
-    }
-
-    .founder-quote blockquote {
-      font-size: 1.05rem;
+    .recognition-row {
+      justify-content: center;
     }
   }
 </style>

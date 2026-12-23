@@ -1,56 +1,78 @@
 :root {
   /* Light Theme Colors (Default) */
-  --bg-primary: #f8f9fa;
+  --bg-primary: #fafbfd;
   --bg-secondary: #ffffff;
   --bg-tertiary: #f1f5f9;
   --bg-card: #ffffff;
-  --text-primary: #1e293b;
+  --text-primary: #0f172a;
   --text-secondary: #475569;
   --text-muted: #64748b;
   --scholar-blue: #1a4d8c;
-  --scholar-blue-hover: #154075;
-  --scholar-blue-light: rgba(26, 77, 140, 0.08);
-  --emerald-green: #2ecc71;
-  --paper-white: #f8f9fa;
-  --charcoal: #1e293b;
+  --scholar-blue-hover: #143c6f;
+  --scholar-blue-light: rgba(26, 77, 140, 0.09);
+  --emerald-green: #059669;
+  --emerald-light: rgba(5, 150, 105, 0.11);
+  --bridge-orange: #ea580c;
+  --bridge-orange-light: rgba(234, 88, 12, 0.11);
+  --indigo-accent: #4338ca;
+  --indigo-light: rgba(67, 56, 202, 0.11);
+  --teal-accent: #0f766e;
+  --teal-light: rgba(13, 148, 136, 0.12);
+  --paper-white: #fafbfd;
+  --charcoal: #0f172a;
   --light-gray: #64748b;
   --border-color: #e2e8f0;
-  --border-subtle: rgba(0, 0, 0, 0.05);
-  --nav-bg-scrolled: rgba(255, 255, 255, 0.85);
-  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.03);
-  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.06);
-  --shadow-lg: 0 20px 50px rgba(26, 77, 140, 0.04);
-  --glass-bg: rgba(255, 255, 255, 0.7);
-  --glass-border: rgba(255, 255, 255, 0.4);
+  --border-subtle: rgba(15, 23, 42, 0.07);
+  --nav-bg-scrolled: rgba(250, 251, 253, 0.88);
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.04), 0 4px 14px rgba(15, 23, 42, 0.03);
+  --shadow-md: 0 10px 30px rgba(15, 23, 42, 0.07);
+  --shadow-lg: 0 24px 60px rgba(26, 77, 140, 0.09);
+  --glass-bg: rgba(255, 255, 255, 0.78);
+  --glass-border: rgba(255, 255, 255, 0.6);
+
+  --btn-primary-bg: #1a4d8c;
+  --btn-primary-hover: #143c6f;
+  --btn-primary-text: #ffffff;
 
   --font-main: "Inter", system-ui, -apple-system, sans-serif;
-  --font-header: "Outfit", var(--font-main);
+  --font-header: "Plus Jakarta Sans", var(--font-main);
 }
 
 [data-theme="dark"] {
   /* Dark Theme Colors */
-  --bg-primary: #0b0f17;
-  --bg-secondary: #111827;
-  --bg-tertiary: #1f293d;
-  --bg-card: #151c2c;
+  --bg-primary: #090e1a;
+  --bg-secondary: #0f172a;
+  --bg-tertiary: #1a2438;
+  --bg-card: #111a2e;
   --text-primary: #f8fafc;
-  --text-secondary: #94a3b8;
-  --text-muted: #64748b;
-  --scholar-blue: #3b82f6;
-  --scholar-blue-hover: #2563eb;
-  --scholar-blue-light: rgba(59, 130, 246, 0.18);
-  --emerald-green: #10b981;
-  --paper-white: #0b0f17;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --scholar-blue: #60a5fa;
+  --scholar-blue-hover: #3b82f6;
+  --scholar-blue-light: rgba(96, 165, 250, 0.16);
+  --emerald-green: #34d399;
+  --emerald-light: rgba(52, 211, 153, 0.16);
+  --bridge-orange: #fb923c;
+  --bridge-orange-light: rgba(251, 146, 60, 0.16);
+  --indigo-accent: #a5b4fc;
+  --indigo-light: rgba(129, 140, 248, 0.18);
+  --teal-accent: #5eead4;
+  --teal-light: rgba(45, 212, 191, 0.16);
+  --paper-white: #090e1a;
   --charcoal: #f8fafc;
   --light-gray: #94a3b8;
   --border-color: #1e293b;
   --border-subtle: rgba(255, 255, 255, 0.08);
-  --nav-bg-scrolled: rgba(11, 15, 23, 0.85);
-  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.3);
-  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.4);
-  --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.5);
-  --glass-bg: rgba(21, 28, 44, 0.7);
-  --glass-border: rgba(255, 255, 255, 0.1);
+  --nav-bg-scrolled: rgba(9, 14, 26, 0.88);
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.42);
+  --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.55);
+  --glass-bg: rgba(17, 26, 46, 0.78);
+  --glass-border: rgba(255, 255, 255, 0.12);
+
+  --btn-primary-bg: #2563eb;
+  --btn-primary-hover: #1d4ed8;
+  --btn-primary-text: #ffffff;
 }
 
 * {
@@ -69,7 +91,9 @@ body {
   background-color: var(--bg-primary);
   color: var(--text-primary);
   line-height: 1.6;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 h1,
@@ -77,53 +101,192 @@ h2,
 h3,
 h4 {
   font-family: var(--font-header);
-  color: var(--scholar-blue);
+  color: var(--text-primary);
   font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+:focus-visible {
+  outline: 2px solid var(--scholar-blue);
+  outline-offset: 2px;
 }
 
 .container {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 0 2rem;
+  padding: 0 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding: 0 2rem;
+  }
 }
 
 a {
   text-decoration: none;
   color: inherit;
-  transition: all 0.3s ease;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 button {
   cursor: pointer;
   border: none;
   font-family: inherit;
-  transition: all 0.3s ease;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .btn-primary {
-  background-color: var(--scholar-blue);
-  color: white;
-  padding: 0.8rem 2rem;
-  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  padding: 0.78rem 1.5rem;
+  border-radius: 12px;
   font-weight: 600;
+  font-size: 0.95rem;
+  box-shadow: 0 6px 18px rgba(26, 77, 140, 0.2);
 }
 
 .btn-primary:hover {
-  background-color: var(--scholar-blue-hover);
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.25);
+  background-color: var(--btn-primary-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(26, 77, 140, 0.28);
 }
 
 .btn-secondary {
-  background-color: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--bg-card);
   color: var(--text-primary);
-  padding: 0.8rem 2rem;
-  border-radius: 8px;
+  padding: 0.78rem 1.5rem;
+  border-radius: 12px;
   border: 1px solid var(--border-color);
   font-weight: 600;
+  font-size: 0.95rem;
 }
 
 .btn-secondary:hover {
   border-color: var(--scholar-blue);
   color: var(--scholar-blue);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--scholar-blue);
+  background: var(--scholar-blue-light);
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  margin-bottom: 1rem;
+}
+
+.section-heading {
+  font-size: clamp(1.9rem, 3.2vw, 2.65rem);
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+  margin-bottom: 0.85rem;
+}
+
+.section-subcopy {
+  font-size: clamp(1rem, 1.3vw, 1.12rem);
+  color: var(--text-secondary);
+  line-height: 1.65;
+  max-width: 640px;
+}
+
+/* Reusable subtle phone bezel top bar mask to cover raw status-bar battery */
+.phone-status-mask {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4.35%;
+  background: #1a4d8c;
+  color: rgba(255, 255, 255, 0.95);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 7%;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  font-family: var(--font-main);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.phone-status-icons {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.status-signal {
+  display: inline-block;
+  width: 11px;
+  height: 7px;
+  background: linear-gradient(
+      to top,
+      rgba(255, 255, 255, 0.92) 40%,
+      transparent 40%
+    )
+    0 100% / 2.5px 100% no-repeat,
+    linear-gradient(
+      to top,
+      rgba(255, 255, 255, 0.92) 65%,
+      transparent 65%
+    )
+    4px 100% / 2.5px 100% no-repeat,
+    linear-gradient(
+      to top,
+      rgba(255, 255, 255, 0.92) 100%,
+      transparent 100%
+    )
+    8px 100% / 2.5px 100% no-repeat;
+}
+
+.status-battery {
+  display: inline-block;
+  width: 14px;
+  height: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 2px;
+  position: relative;
+  padding: 1px;
+}
+
+.status-battery::before {
+  content: "";
+  display: block;
+  width: 85%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 1px;
+}
+
+.status-battery::after {
+  content: "";
+  position: absolute;
+  right: -2.5px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1.5px;
+  height: 3.5px;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 0 1px 1px 0;
 }
